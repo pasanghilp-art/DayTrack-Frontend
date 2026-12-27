@@ -1,36 +1,104 @@
 # Task Manager
 
-A task management app built with React, letting users add, complete, delete, and filter tasks by priority.
+A React application for organizing tasks, tracking expenses, and chatting with an AI assistant.
 
-🔗 **Live Demo:** https://task-manager-react-6uff.onrender.com
+**Live demo:** https://task-manager-react-6uff.onrender.com
 
-![App Screenshot](./assets/image.png)
+![Task Manager preview](./src/assets/image.png)
 
 ## Features
 
-- Add new tasks with a priority level (high, medium, low)
-- Mark tasks as complete or delete them
-- Filter the task list by priority
-- Clean, component-based UI built entirely with React hooks
+### Tasks
+
+- Create tasks with high, medium, or low priority
+- Mark tasks as complete and delete individual tasks
+- Filter tasks by priority or completion status
+- View task totals and priority breakdowns
+- Clear all completed tasks
+
+### Expenses
+
+- Add expenses with an amount, category, date, and note
+- Delete expense entries
+- View total spending and category breakdowns
+- Explore expenses through pie and bar charts
+
+### AI Assistant
+
+- Ask questions about tasks and spending
+- Send follow-up messages in an interactive chat
+- AI chat is available to registered and logged-in users
+
+### Accounts
+
+- Register and log in with JWT-based authentication
+- Continue as a guest
+- Guest task and expense changes stay in the current browser session
+- Guest users cannot access the AI assistant
 
 ## Tech Stack
 
-- React
-- React Hooks
+- React 19
+- React Router
+- Axios
+- Recharts
+- Vite
+- ESLint
 
-## Key Implementation Detail
+## Routes
 
-State is managed at the top level and passed down to child components (form, list, and individual task items), demonstrating core React patterns like controlled inputs, list rendering with keys, and lifting state up.
+| Route | Description |
+| --- | --- |
+| `/login` | Log in to an existing account |
+| `/register` | Create an account |
+| `/` | Task manager |
+| `/expenses` | Expense tracker and charts |
+| `/ai` | AI assistant |
 
-## What I Learned
+The task, expense, and AI pages require an authenticated or guest session.
 
-This was my first independently-built React project after learning the framework — it helped me get comfortable with component architecture, state management, and translating logic I'd already written in vanilla JavaScript into React's component-based approach.
+## Backend API
+
+The frontend uses Axios and sends the stored JWT in the `Authorization` header.
+
+By default, requests use:
+
+```text
+https://task-manager-backend-ctw2.onrender.com
+```
+
+To use a different backend, create a `.env` file in the project root:
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
+The application expects the backend to provide authentication, task, expense, and AI chat endpoints.
 
 ## Running Locally
+
+### Prerequisites
+
+- Node.js
+- npm
+- A running backend API, or access to the default hosted backend
+
+### Setup
 
 ```bash
 git clone https://github.com/pasanghilp-art/task-manager-react.git
 cd task-manager-react
 npm install
 npm run dev
+```
+
+Vite will print the local development URL in the terminal.
+
+### Available Scripts
+
+```bash
+npm run dev      # Start the development server
+npm run build    # Create a production build
+npm run preview  # Preview the production build
+npm run lint     # Run ESLint
 ```
